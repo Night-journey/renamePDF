@@ -125,6 +125,7 @@ def extract_invoice_number_with_ocr(pdf_path):
 def rename_pdfs_with_invoice_numbers(folder_path):
     """
     重命名文件夹中的所有PDF文件，使用提取的发票单号作为新文件名
+    递归处理所有子文件夹中的PDF文件
     """
     # 检查Tesseract是否安装
     if not check_tesseract_installed():
@@ -133,8 +134,12 @@ def rename_pdfs_with_invoice_numbers(folder_path):
         print("请按照INSTALL.md中的指南安装Tesseract OCR。")
         print()
     
-    # 获取文件夹中的所有PDF文件
-    pdf_files = [f for f in os.listdir(folder_path) if f.endswith('.pdf')]
+    # 递归获取文件夹及其子文件夹中的所有PDF文件
+    pdf_files = []
+    for root, dirs, files in os.walk(folder_path):
+        for file in files:
+            if file.endswith('.pdf'):
+                pdf_files.append((root, file))
     
     if not pdf_files:
         print("文件夹中没有找到PDF文件")
@@ -143,9 +148,9 @@ def rename_pdfs_with_invoice_numbers(folder_path):
     print(f"找到 {len(pdf_files)} 个PDF文件")
     
     # 处理每个PDF文件
-    for pdf_file in pdf_files:
-        old_path = os.path.join(folder_path, pdf_file)
-        print(f"正在处理: {pdf_file}")
+    for root, pdf_file in pdf_files:
+        old_path = os.path.join(root, pdf_file)
+        print(f"正在处理: {os.path.relpath(old_path, folder_path)}")
         
         # 提取发票单号
         invoice_number = extract_invoice_number_from_pdf(old_path)
@@ -153,7 +158,7 @@ def rename_pdfs_with_invoice_numbers(folder_path):
         if invoice_number:
             # 创建新文件名
             new_filename = f"{invoice_number}.pdf"
-            new_path = os.path.join(folder_path, new_filename)
+            new_path = os.path.join(root, new_filename)
             
             # 检查新文件名是否已存在
             if os.path.exists(new_path):
@@ -171,7 +176,7 @@ def rename_pdfs_with_invoice_numbers(folder_path):
 
 if __name__ == "__main__":
     # 指定包含PDF文件的文件夹路径
-    folder_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "6month")
+    folder_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "rename")
     
     print(f"开始处理文件夹: {folder_path}")
     rename_pdfs_with_invoice_numbers(folder_path)

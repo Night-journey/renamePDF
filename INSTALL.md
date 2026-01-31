@@ -65,7 +65,7 @@ pip install -r requirements.txt
 
 ## 使用方法
 
-1. 确保所有PDF文件位于6month文件夹中
+1. 确保所有PDF文件位于rename文件夹中
 2. 运行脚本：
    ```
    python rename_pdf.py

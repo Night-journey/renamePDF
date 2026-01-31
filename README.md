@@ -36,7 +36,7 @@ python install_poppler.py
 
 ### 3. 运行脚本
 
-将所有PDF发票文件放入6month文件夹中，然后运行：
+将所有PDF发票文件放入rename文件夹中，然后运行：
 
 ```bash
 python rename_pdf.py
@@ -46,7 +46,7 @@ python rename_pdf.py
 
 ```
 renamePDF/
-├── 6month/              # 存放PDF发票文件的文件夹
+├── rename/              # 存放PDF发票文件的文件夹
 ├── rename_pdf.py        # 主脚本文件
 ├── install_poppler.py   # Poppler自动安装脚本
 ├── requirements.txt     # Python依赖包列表
